@@ -1,0 +1,181 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #101014;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    min-height: 100vh;
+    padding: 30px 5%;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 35px 20px;
+    margin-bottom: 45px;
+    border-bottom: 1px solid #292333;
+}
+
+.header p {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.header span {
+    color: #a855f7;
+}
+
+/* SECTION HEADER */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-header h2 {
+    font-size: 25px;
+    border-left: 4px solid #a855f7;
+    padding-left: 12px;
+}
+
+/* BUTTON */
+.next-button {
+    background: #7929c9;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.next-button:hover {
+    background: #a855f7;
+    transform: translateY(-2px);
+}
+
+/* MOVIE GRID */
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 35px 22px;
+}
+
+/* MOVIE CARD */
+.movie-card {
+    min-width: 0;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+}
+
+/* POSTER */
+.poster-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #25212d;
+    aspect-ratio: 2 / 3;
+}
+
+.movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.06);
+}
+
+/* AGE BADGE */
+.age-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #a855f7;
+    color: white;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* MOVIE TITLE */
+.movie-title {
+    color: white;
+    font-size: 15px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* RATING */
+.movie-rating {
+    color: #f5c518;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+/* LANGUAGE */
+.movie-language {
+    display: inline-block;
+    background: #292033;
+    color: #c084fc;
+    border: 1px solid #7040a0;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .movie-container {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .movie-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px 12px;
+    }
+
+    .movie-title {
+        font-size: 13px;
+    }
+
+    .header p {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 400px) {
+    .movie-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-header h2 {
+        font-size: 19px;
+    }
+}
